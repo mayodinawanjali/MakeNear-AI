@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Business Dashboard – MakeNear AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+  <header class="mn-header">
+    <div class="d-flex align-items-center gap-2">
+      <button class="btn mn-menu-btn d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu" aria-label="Open menu"><i class="bi bi-list"></i></button>
+      <a class="mn-logo" href="../index.html"><img src="../assets/images/logo-icon.svg" alt="" class="mn-logo-icon">Make<span>Near</span> AI</a>
+    </div>
+    <div class="mn-userbar">
+      <a class="mn-bell" href="business-dashboard.html" aria-label="Notifications"><i class="bi bi-bell"></i></a>
+      <div class="mn-user"><span class="mn-avatar" id="userAvatar">U</span><span id="userName" class="d-none d-sm-inline">Account</span></div>
+    </div>
+  </header>
+<div class="offcanvas offcanvas-start mn-offcanvas" tabindex="-1" id="mobileMenu">
+    <div class="offcanvas-header"><a class="mn-logo text-white" href="../index.html"><img src="../assets/images/logo-icon.svg" alt="" class="mn-logo-icon">Make<span>Near</span> AI</a><button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button></div>
+    <div class="offcanvas-body">
+        <a class="mn-side-link active" href="business-dashboard.html"><i class="bi bi-speedometer2"></i>Dashboard</a>
+        <a class="mn-side-link" href="incoming-requests.html"><i class="bi bi-inbox"></i>Incoming Requests</a>
+        <a class="mn-side-link" href="business-quotation.html"><i class="bi bi-receipt"></i>My Quotations</a>
+        <a class="mn-side-link" href="business-orders.html"><i class="bi bi-box-seam"></i>My Orders</a>
+        <a class="mn-side-link" href="business-profile.html"><i class="bi bi-shop"></i>Business Profile</a>
+        <a class="mn-side-link" href="settings.html"><i class="bi bi-gear"></i>Settings</a>
+        <a class="mn-side-link logout-link" href="login.html"><i class="bi bi-box-arrow-right"></i>Logout</a>
+        
+    </div>
+  </div>
+
+  <div class="mn-dash">
+    <aside class="mn-sidebar d-none d-lg-block">
+      
+        <a class="mn-side-link active" href="business-dashboard.html"><i class="bi bi-speedometer2"></i>Dashboard</a>
+        <a class="mn-side-link" href="incoming-requests.html"><i class="bi bi-inbox"></i>Incoming Requests</a>
+        <a class="mn-side-link" href="business-quotation.html"><i class="bi bi-receipt"></i>My Quotations</a>
+        <a class="mn-side-link" href="business-orders.html"><i class="bi bi-box-seam"></i>My Orders</a>
+        <a class="mn-side-link" href="business-profile.html"><i class="bi bi-shop"></i>Business Profile</a>
+        <a class="mn-side-link" href="settings.html"><i class="bi bi-gear"></i>Settings</a>
+        <a class="mn-side-link logout-link" href="login.html"><i class="bi bi-box-arrow-right"></i>Logout</a>
+        
+    </aside>
+
+    <main class="mn-dash-main">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div><h1 class="h3 mb-0">Welcome back, <span id="bizName">[Business Name]</span>!</h1><p class="text-secondary-mn mb-0">Here\'s what\'s happening with your account.</p></div>
+        <a href="incoming-requests.html" class="btn btn-teal"><i class="bi bi-inbox"></i> View Incoming Requests</a>
+      </div>
+      <div class="row g-4 mb-4"><div class="col-6 col-xl-3"><div class="mn-card h-100"><div class="mn-icon"><i class="bi bi-inbox"></i></div><div class="text-secondary-mn small">New Requests</div><div class="mn-stat" id="statNew">0</div></div></div><div class="col-6 col-xl-3"><div class="mn-card h-100"><div class="mn-icon"><i class="bi bi-check2-circle"></i></div><div class="text-secondary-mn small">Accepted Requests</div><div class="mn-stat" id="statAccepted">0</div></div></div><div class="col-6 col-xl-3"><div class="mn-card h-100"><div class="mn-icon"><i class="bi bi-receipt"></i></div><div class="text-secondary-mn small">Submitted Quotations</div><div class="mn-stat" id="statQuoted">0</div></div></div><div class="col-6 col-xl-3"><div class="mn-card h-100"><div class="mn-icon"><i class="bi bi-box-seam"></i></div><div class="text-secondary-mn small">Active Orders</div><div class="mn-stat" id="statActive">0</div></div></div></div>
+      <div class="mn-card"><h2 class="h5 mb-3">Recent Incoming Requests</h2><div id="recentRequests"></div></div>
+      <p class="text-secondary-mn small mt-3">Demonstration data. Real data will come from the Flask backend later.</p></main>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/script.js"></script>
+</body>
+</html>

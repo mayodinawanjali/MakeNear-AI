@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MakeNear AI – Create It Your Way with Local Experts</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav class="navbar navbar-expand-md mn-navbar sticky-top">
+    <div class="container">
+      <a class="navbar-brand mn-logo" href="index.html"><img src="assets/images/logo-icon.svg" alt="" class="mn-logo-icon">Make<span>Near</span> AI</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-md-center gap-md-3">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#businesses">Businesses</a></li>
+          <li class="nav-item"><a class="nav-link" href="pages/about.html">About</a></li>
+          <li class="nav-item"><a class="btn btn-teal px-4" href="pages/login.html">Login</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="mn-hero mn-banner">
+  <div class="container">
+    <div class="mn-banner-text">
+      <h1>Create It Your Way with Local Experts.</h1>
+      <p class="lead">Turn your ideas into reality by connecting with skilled local businesses.</p>
+      <div class="d-flex flex-wrap gap-3">
+        <a href="pages/custom-request.html" class="btn btn-teal btn-lg px-4">Start Your Request</a>
+        <a href="#businesses" class="btn btn-outline-teal btn-lg px-4">Explore Businesses</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+  <!-- IDEA STARTER -->
+  <section class="mn-section pb-0">
+    <div class="container">
+      <form class="mn-idea" id="ideaForm">
+        <h2>What would you like made?</h2>
+        <div class="mn-chips">
+          <button type="button" data-cat="Tailoring" data-text="I need a formal blue cotton shirt, size M, with long sleeves.">Formal shirt</button>
+          <button type="button" data-cat="Tailoring" data-text="I need a dress stitched for a wedding, with short sleeves.">Wedding dress</button>
+          <button type="button" data-cat="Woodworking" data-text="I need a wooden study table with two drawers.">Study table</button>
+          <button type="button" data-cat="Woodworking" data-text="I need a wooden bookshelf with four shelves.">Bookshelf</button>
+        </div>
+        <div class="row g-2">
+          <div class="col-md-3"><select class="form-select" id="ideaCat" aria-label="Category"><option>Tailoring</option><option>Woodworking</option></select></div>
+          <div class="col-md-7"><input class="form-control" id="ideaText" minlength="15" required aria-label="Your idea" placeholder="Describe your idea"></div>
+          <div class="col-md-2 d-grid"><button class="btn btn-teal">Continue</button></div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- OUR CATEGORIES -->
+  <section class="mn-section" id="categories">
+    <div class="container">
+      <h2 class="mn-title">Our Categories</h2>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <a class="mn-cat" href="pages/custom-request.html">
+            <img class="mn-cat-img" src="assets/images/tailoring.jpg" alt="Tailoring work">
+            <div class="mn-cat-body"><span class="mn-cat-icon"><i class="bi bi-scissors"></i></span><h3>Tailoring</h3><p>Custom clothing &amp; designs</p></div>
+            <span class="mn-cat-go"><i class="bi bi-arrow-right"></i></span>
+          </a>
+        </div>
+        <div class="col-md-6">
+          <a class="mn-cat" href="pages/custom-request.html">
+            <img class="mn-cat-img" src="assets/images/woodworking.jpg" alt="Woodworking">
+            <div class="mn-cat-body"><span class="mn-cat-icon"><i class="bi bi-hammer"></i></span><h3>Woodworking</h3><p>Custom furniture &amp; more</p></div>
+            <span class="mn-cat-go"><i class="bi bi-arrow-right"></i></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="mn-section pt-0" id="how-it-works">
+    <div class="container">
+      <h2 class="mn-title">How It Works</h2>
+      <ol class="mn-howto">
+        <li><i class="bi bi-pencil-square" aria-hidden="true"></i><h3>1. Describe your idea</h3><p>Tell us what you want made.</p></li>
+        <li><i class="bi bi-shop" aria-hidden="true"></i><h3>2. Find matching businesses</h3><p>See local experts for your job.</p></li>
+        <li><i class="bi bi-receipt" aria-hidden="true"></i><h3>3. Compare quotations</h3><p>Check price and delivery time.</p></li>
+        <li><i class="bi bi-check2-circle" aria-hidden="true"></i><h3>4. Confirm your order</h3><p>Pick one and follow its progress.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- FEATURED BUSINESSES (loaded from registered business accounts) -->
+  <section class="mn-featured" id="businesses">
+    <div class="container">
+      <h2>Featured Businesses</h2>
+      <p class="mn-feat-note">Discover skilled local businesses registered with MakeNear AI.</p>
+      <div class="mn-filter">
+        <input type="search" class="form-control" id="bizSearch" placeholder="Search by name, town or skill" aria-label="Search businesses">
+        <div class="mn-chips" id="bizFilter"><button type="button" class="active" data-f="">All</button><button type="button" data-f="Tailoring">Tailoring</button><button type="button" data-f="Woodworking">Woodworking</button></div>
+      </div>
+      <p id="bizNone" class="d-none">No businesses match your search.</p>
+      <div class="row g-4" id="featuredBusinesses"></div>
+    </div>
+  </section>
+
+  <section class="mn-section mn-faq">
+    <div class="container">
+      <h2 class="mn-title">Common Questions</h2>
+      <details><summary>Which products can I request?</summary><p>Custom tailoring and woodworking.</p></details>
+      <details><summary>How do I choose a business?</summary><p>Send your request to matching businesses, then compare the price and delivery time in their quotations.</p></details>
+      <details><summary>Can I track my order?</summary><p>Yes. My Orders shows it as confirmed, in progress, ready or collected.</p></details>
+      <details><summary>I run a business. Can I join?</summary><p>Yes. <a href="pages/business-register.html">Register your business</a> to receive requests.</p></details>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="mn-footer2">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <a class="mn-logo" href="index.html"><img src="assets/images/logo-icon.svg" alt="" class="mn-logo-icon">Make<span>Near</span> AI</a>
+          <p class="mt-2 mb-0">Local Ideas. Skilled Hands.</p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#categories">Categories</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="pages/about.html#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h4>Account</h4>
+          <ul>
+            <li><a href="pages/login.html">Login</a></li>
+            <li><a href="pages/customer-register.html">Register</a></li>
+            <li><a href="pages/settings.html">Settings</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 mn-social text-lg-end">
+          <!-- Replace each "#" with your real social page address -->
+          <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+          <a href="#" aria-label="GitHub"><i class="bi bi-github"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+      <hr>
+      <p class="text-center small mb-0">&copy; <span id="year"></span> MakeNear AI. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/script.js"></script>
+  
+</body>
+</html>
