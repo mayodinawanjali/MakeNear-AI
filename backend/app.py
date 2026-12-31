@@ -16,13 +16,16 @@ from werkzeug.utils import secure_filename
 from dotenv import load_dotenv
 from PIL import Image
 
-# Lets Python find config.py and db.py on Vercel
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import config
-from db import get_connection
+# Load environment variables from the project-root .env file before reading config.
+load_dotenv(os.path.join(os.path.dirname(__file__), "..", ".env"))
 
-# Load the API key from the project-root .env file.
-load_dotenv(os.path.join(os.path.dirname(__file__), '..', '.env'))
+try:
+    from . import config
+    from .db import get_connection
+except ImportError:
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import config
+    from db import get_connection
 
 # The project folder (one level above "backend")
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -30,7 +33,11 @@ AVATAR_DIR = (
     "/tmp/avatars" if os.environ.get("VERCEL")
     else os.path.join(BASE_DIR, "uploads", "avatars")
 )
-os.makedirs(AVATAR_DIR, exist_ok=True)
+try:
+    os.makedirs(AVATAR_DIR, exist_ok=True)
+except OSError:
+    AVATAR_DIR = "/tmp/avatars"
+    os.makedirs(AVATAR_DIR, exist_ok=True)
 app_max_upload_bytes = 2 * 1024 * 1024
 
 app = Flask(__name__)
@@ -61,6 +68,34 @@ def pages(filename):
 @app.route("/assets/<path:filename>")
 def assets(filename):
     return send_from_directory(os.path.join(BASE_DIR, "assets"), filename)
+
+
+@app.route("/favicon.ico")
+def favicon():
+    return send_from_directory(
+        os.path.join(BASE_DIR, "assets", "images"), "logo-icon.svg", mimetype="image/svg+xml"
+    )
+
+
+@app.route("/api/health", methods=["GET"])
+def health():
+    db_configured = bool((os.environ.get("DB_HOST") or "").strip())
+    result = {"status": "ok", "db_configured": db_configured, "db_ok": False}
+    try:
+        conn = get_connection()
+        cur = conn.cursor()
+        cur.execute("SELECT COUNT(*) FROM categories")
+        row = cur.fetchone()
+        cur.close()
+        conn.close()
+        result["db_ok"] = True
+        result["categories"] = row[0] if row else 0
+        return jsonify(result), 200
+    except Exception as error:
+        errno = getattr(error, "errno", None)
+        result["db_errno"] = errno
+        result["db_error_type"] = type(error).__name__
+        return jsonify(result), 503
 
 
 # ---------- Helpers ----------
@@ -557,30 +592,6 @@ def ai_extract_requirements():
             "Could not connect to the AI service. Check your internet connection.",
             502
         )
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-    try:
-        response = http_requests.post(
-            url, params={"key": api_key}, json={
-                "contents": [{"parts": [{"text": prompt}]}],
-                "generationConfig": {"responseMimeType": "application/json", "temperature": 0.1}
-            }, timeout=35
-        )
-        if response.status_code != 200:
-            print("Gemini API error:", response.status_code, response.text[:500])
-            return fail("The AI service could not complete the extraction. Check your API key, model and usage limits.", 502)
-        body = response.json()
-        raw = body["candidates"][0]["content"]["parts"][0]["text"]
-        extracted = json.loads(raw)
-        if not isinstance(extracted, dict):
-            raise ValueError("AI response was not a JSON object.")
-        cleaned = {key: str(extracted.get(key, "")).strip()[:255] for key in keys}
-        return jsonify({"success": True, "requirements": cleaned, "source": "gemini"})
-    except (KeyError, IndexError, ValueError, TypeError) as error:
-        print("Gemini output validation error:", error)
-        return fail("AI returned an invalid response. Please try again or enter the requirements manually.", 502)
-    except http_requests.RequestException as error:
-        print("Gemini connection error:", error)
-        return fail("Could not connect to the AI service. Check your internet connection.", 502)
 
 
 @app.route("/api/requests", methods=["POST"])
@@ -1427,6 +1438,10 @@ def admin_update():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(
+        host=os.environ.get("HOST", "0.0.0.0"),
+        port=int(os.environ.get("PORT", "5000")),
+        debug=os.environ.get("FLASK_DEBUG", "0") == "1",
+    )
 
 
