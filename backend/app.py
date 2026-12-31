@@ -23,7 +23,10 @@ load_dotenv(os.path.join(os.path.dirname(__file__), '..', '.env'))
 
 # The project folder (one level above "backend")
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-AVATAR_DIR = os.path.join(BASE_DIR, "uploads", "avatars")
+AVATAR_DIR = (
+    "/tmp/avatars" if os.environ.get("VERCEL")
+    else os.path.join(BASE_DIR, "uploads", "avatars")
+)
 os.makedirs(AVATAR_DIR, exist_ok=True)
 app_max_upload_bytes = 2 * 1024 * 1024
 
