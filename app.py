@@ -14,6 +14,8 @@ from werkzeug.utils import secure_filename
 from dotenv import load_dotenv
 from PIL import Image
 
+# Lets Python find config.py and db.py on Vercel
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import config
 from db import get_connection
 
@@ -22,7 +24,10 @@ load_dotenv(os.path.join(os.path.dirname(__file__), '..', '.env'))
 
 # The project folder (one level above "backend")
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-AVATAR_DIR = os.path.join(BASE_DIR, "uploads", "avatars")
+AVATAR_DIR = (
+    "/tmp/avatars" if os.environ.get("VERCEL")
+    else os.path.join(BASE_DIR, "uploads", "avatars")
+)
 os.makedirs(AVATAR_DIR, exist_ok=True)
 app_max_upload_bytes = 2 * 1024 * 1024
 

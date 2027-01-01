@@ -15,6 +15,8 @@ from werkzeug.utils import secure_filename
 from dotenv import load_dotenv
 from PIL import Image
 
+# Lets Python find config.py and db.py on Vercel
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import config
 from db import get_connection
 
@@ -1425,3 +1427,6 @@ def admin_update():
 
 if __name__ == "__main__":
     app.run(debug=True)
+
+
+import sys

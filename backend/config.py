@@ -9,7 +9,9 @@ DB_CONFIG = {
     "password": os.environ.get("DB_PASSWORD", ""),
     "database": os.environ.get("DB_NAME", "makenear_ai"),
 }
-
+if os.environ.get("DB_HOST"):
+    DB_CONFIG.update(ssl_ca="/etc/ssl/certs/ca-certificates.crt",
+                     ssl_verify_cert=True, ssl_verify_identity=True)
 # Flask session security
 SECRET_KEY = os.environ.get(
     "FLASK_SECRET_KEY",
